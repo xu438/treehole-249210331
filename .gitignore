@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.vendor/
+.deps/
+.pip-temp/
+.pip-cache/
+.edge-shot-profile/
+tests/_tmp_*/
+tests/tmp*/
+
+# SQLite runtime files
+treehole.db
+treehole.db-journal
+treehole.db-shm
+treehole.db-wal
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
