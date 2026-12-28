@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="班级匿名树洞：写下心事，收获回应。">
+    <meta name="theme-color" content="#173a30">
+    <title>树洞 · 把心事轻轻放下</title>
+    <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="static/style.css">
+    <script src="static/script.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#feed">跳到留言区</a>
+    <div class="page-grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <a class="brand" href="./" aria-label="树洞首页">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" role="presentation">
+                    <path d="M20 34V18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M20 21c-7 0-11-4-11-10 6-1 11 2 11 10Z" fill="currentColor" opacity=".82"/>
+                    <path d="M20 17c0-7 5-11 11-11 1 6-3 11-11 11Z" fill="currentColor"/>
+                    <path d="M15 34h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            </span>
+            <span class="brand-copy">
+                <strong>树洞</strong>
+                <small>TREEHOLE · 2026</small>
+            </span>
+        </a>
+        <p class="header-note">
+            <span class="status-dot" aria-hidden="true"></span>
+            一个可以安心说真话的地方
+        </p>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow">
+                    <span>Web 开发实践</span>
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span>匿名 · 温柔 · 倾听</span>
+                </p>
+                <h1 id="hero-title">把没说出口的话，<br><em>轻轻</em>放进树洞。</h1>
+                <p class="hero-lead">不必署名，不必完美。写下此刻的心情、秘密或小小愿望，这棵树会替你好好收着。</p>
+
+                <div class="hero-stats" aria-label="树洞统计">
+                    <div class="stat">
+                        <strong id="statMessages">0</strong>
+                        <span>份心事</span>
+                    </div>
+                    <span class="stat-divider" aria-hidden="true"></span>
+                    <div class="stat">
+                        <strong id="statLikes">0</strong>
+                        <span>次回应</span>
+                    </div>
+                    <span class="stat-divider" aria-hidden="true"></span>
+                    <div class="stat">
+                        <strong id="statProvinces">0</strong>
+                        <span>个省份来信</span>
+                    </div>
+                </div>
+
+                <a class="hero-cta" href="#compose">
+                    写下此刻
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <span class="art-label">A QUIET PLACE FOR YOUR THOUGHTS</span>
+                <div class="art-ring art-ring-one"></div>
+                <div class="art-ring art-ring-two"></div>
+                <div class="art-ring art-ring-three"></div>
+                <div class="art-card art-card-back">
+                    <p>愿每一种心情，<br>都能被听见。</p>
+                </div>
+                <div class="art-card art-card-front">
+                    <span class="art-quote-mark">“</span>
+                    <p>有些话，说给一棵树听，<br>也是一种勇敢。</p>
+                    <small>— 写给来到这里的你</small>
+                </div>
+                <span class="art-leaf art-leaf-one"></span>
+                <span class="art-leaf art-leaf-two"></span>
+                <span class="art-leaf art-leaf-three"></span>
+                <span class="art-seal">
+                    <svg viewBox="0 0 40 40" role="presentation">
+                        <path d="M20 33V19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M20 22c-6 0-10-4-10-9 6-1 10 2 10 9ZM20 18c0-6 4-10 10-10 1 5-3 10-10 10Z" fill="currentColor"/>
+                    </svg>
+                </span>
+            </div>
+        </section>
+
+        <section class="workspace" aria-label="写下留言与查看回声">
+            <aside class="compose-panel" id="compose">
+                <div class="panel-card compose-card">
+                    <div class="panel-heading">
+                        <p class="kicker">WRITE A NOTE</p>
+                        <h2>写给树洞</h2>
+                        <p>这里没有认识你的人，只有愿意倾听的树。</p>
+                    </div>
+
+                    <form id="messageForm" novalidate>
+                        <div class="field">
+                            <label for="nicknameInput">
+                                你的昵称
+                                <span>必填</span>
+                            </label>
+                            <div class="input-wrap">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21a8 8 0 0 0-16 0M12 13a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                                <input id="nicknameInput" name="nickname" type="text" maxlength="20" placeholder="可以是一个代号" autocomplete="off" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <div class="label-row">
+                                <label for="msgInput">
+                                    想说的话
+                                    <span>必填</span>
+                                </label>
+                                <span class="char-count" id="charCount" aria-live="polite">0 / 200</span>
+                            </div>
+                            <textarea id="msgInput" name="content" maxlength="200" placeholder="今天，你还好吗？" required></textarea>
+                        </div>
+
+                        <p class="form-error" id="formError" role="alert" hidden></p>
+
+                        <button class="send-btn" id="sendBtn" type="submit">
+                            <span class="send-btn-label">投进树洞</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 20 4l-6.6 16-2.7-6.1L4 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m10.7 13.9 3.8-3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                        </button>
+
+                        <p class="privacy-note">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.3 2.8 8.2 7 10 4.2-1.8 7-5.7 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            为完成课程来源统计，提交时会记录网络 IP 并换算为省份；页面上只展示省份，不公开完整 IP。
+                        </p>
+                    </form>
+                </div>
+
+                <div class="rule-card">
+                    <p class="kicker">THE TREE'S PROMISE</p>
+                    <h3>树洞的三条约定</h3>
+                    <ul>
+                        <li><span>01</span>不评判，每一份心情都值得被尊重</li>
+                        <li><span>02</span>不追问，想说多少就说多少</li>
+                        <li><span>03</span>不泄露，让秘密留在这棵树里</li>
+                    </ul>
+                </div>
+            </aside>
+
+            <section class="feed-panel" id="feed" aria-labelledby="feedTitle">
+                <div class="feed-head">
+                    <div>
+                        <p class="kicker">ECHOES FROM THE HOLLOW</p>
+                        <h2 id="feedTitle">树洞里的回声</h2>
+                        <p class="feed-summary" id="feedSummary">正在听听树洞里的声音……</p>
+                    </div>
+                    <button class="refresh-btn" id="refreshBtn" type="button">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>刷新</span>
+                    </button>
+                </div>
+
+                <div class="state-card" id="loadingState" role="status">
+                    <span class="loading-leaf" aria-hidden="true"></span>
+                    <p>树叶沙沙作响，信件正在赶来……</p>
+                </div>
+
+                <div class="state-card error-state" id="errorState" role="alert" hidden>
+                    <p id="errorText">哎呀，树洞里的风有点大，留言暂时没有传来。</p>
+                    <button class="retry-btn" id="retryBtn" type="button">再试一次</button>
+                </div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <div class="empty-tree" aria-hidden="true">
+                        <span class="empty-trunk"></span>
+                        <span class="empty-crown empty-crown-one"></span>
+                        <span class="empty-crown empty-crown-two"></span>
+                        <span class="empty-crown empty-crown-three"></span>
+                    </div>
+                    <h3>树洞还很安静</h3>
+                    <p>第一封信，就由你来写吧。</p>
+                    <a class="empty-cta" href="#compose">去写第一封</a>
+                </div>
+
+                <ul class="message-list" id="msgList" aria-live="polite" aria-busy="true"></ul>
+            </section>
+        </section>
+
+        <section class="provinces" aria-labelledby="provincesTitle">
+            <div class="provinces-head">
+                <div>
+                    <p class="kicker">WHERE THE ECHOES COME FROM</p>
+                    <h2 id="provincesTitle">心意，从这些地方出发</h2>
+                </div>
+                <p class="provinces-note">每一封来信，都带着它来时的方向。</p>
+            </div>
+            <div class="province-board" id="provinceBoard"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="brand brand-footer" href="./" aria-label="回到树洞首页">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" role="presentation">
+                        <path d="M20 34V18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M20 21c-7 0-11-4-11-10 6-1 11 2 11 10Z" fill="currentColor" opacity=".82"/>
+                        <path d="M20 17c0-7 5-11 11-11 1 6-3 11-11 11Z" fill="currentColor"/>
+                        <path d="M15 34h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-copy"><strong>树洞</strong><small>TREEHOLE · 2026</small></span>
+            </a>
+            <p>把心事留在这里，把轻松带回生活。</p>
+            <p class="footer-small">Web 开发实践 · 个人期末作品</p>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="messageTemplate">
+        <li class="message-card">
+            <div class="message-top">
+                <div class="author">
+                    <span class="avatar" aria-hidden="true"></span>
+                    <div class="author-info">
+                        <strong class="nickname"></strong>
+                        <div class="message-meta">
+                            <time class="message-time"></time>
+                            <span class="province-badge" title="留言来源省份">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>
+                                <span class="province-text"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <button class="delete-btn" type="button" title="删除这条留言">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="sr-only">删除这条留言</span>
+                </button>
+            </div>
+            <p class="message-content"></p>
+            <div class="message-footer">
+                <button class="like-btn" type="button" title="给这份心事一个回应">
+                    <span class="like-icon" aria-hidden="true">👍</span>
+                    <span class="like-label">抱抱</span>
+                    <span class="like-count">0</span>
+                </button>
+                <span class="message-number" aria-hidden="true"></span>
+            </div>
+        </li>
+    </template>
+</body>
+</html>
